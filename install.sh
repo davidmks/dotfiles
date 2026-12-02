@@ -77,4 +77,10 @@ else
   echo "==> Homebrew not found, skipping brew bundle"
 fi
 
+if [ ! -f ~/.gitconfig.local ]; then
+  echo "==> No ~/.gitconfig.local: git has no name or email yet. Create it with:"
+  echo "    git config --file ~/.gitconfig.local user.name \"Your Name\""
+  echo "    git config --file ~/.gitconfig.local user.email you@example.com"
+fi
+
 echo "==> Done"

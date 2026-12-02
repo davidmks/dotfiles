@@ -1,6 +1,3 @@
-[user]
-  name = Dávid Miklós
-  email = david.miklos.work@gmail.com
 [init]
   defaultBranch = main
 [core]
@@ -11,3 +8,7 @@
 [credential "https://gist.github.com"]
 	helper = 
 	helper = !/opt/homebrew/bin/gh auth git-credential
+# Name, email and other settings for this machine only, kept out of this repo.
+# Git skips this include when the file does not exist.
+[include]
+  path = ~/.gitconfig.local
