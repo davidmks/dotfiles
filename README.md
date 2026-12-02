@@ -13,7 +13,7 @@ Personal dotfiles for macOS.
 - **gh**: `gh/config.yml`. Not `hosts.yml`: that file holds your login, so create it again with `gh auth login`.
 - **sarj**: `sarj/config.toml`
 - **tmux-sessionizer**: `tmux-sessionizer/tmux-sessionizer.conf`
-- **claude**: `claude/CLAUDE.md`, `claude/settings.json`, `claude/skills/` and `claude/hooks/`, linked into `~/.claude`. They live here because `~/.claude` is not a git repo. It also holds about 270 MB of transcripts and caches that you would never want in git.
+- **claude**: `claude/CLAUDE.md`, `claude/settings.json` and `claude/hooks/`, linked into `~/.claude`. They live here because `~/.claude` is not a git repo. It also holds about 270 MB of transcripts and caches that you would never want in git.
   - The auto-mode rules (`autoMode` in `settings.json`) contain work details, so they stay local. `install.sh` sets up a git filter that removes them from every commit (see `.gitattributes`). Do not run `git checkout` or `git restore` on `settings.json`. Both replace your local copy with the committed one, which has no auto-mode rules.
   - `claude/hooks/agent-state.sh` tracks each Claude agent in its tmux pane. It sends a macOS notification when an agent finishes or waits for you. `prefix + a` lists the agents. `prefix + A` jumps to the agent that has waited longest. Notifications need permission once: run `open -a ~/Applications/terminal-notifier.app --args -message test`, then allow it in System Settings > Notifications.
 - **raycast**: `raycast/jump-to-agent.sh` is a Raycast script command. From any app, it jumps to the Claude agent that has waited longest. Raycast keeps this setup in its own settings, so set it up once by hand:

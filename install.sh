@@ -39,7 +39,6 @@ link sarj/config.toml ~/.config/sarj/config.toml
 link tmux-sessionizer/tmux-sessionizer.conf ~/.config/tmux-sessionizer/tmux-sessionizer.conf
 link claude/CLAUDE.md ~/.claude/CLAUDE.md
 link claude/settings.json ~/.claude/settings.json
-link claude/skills ~/.claude/skills
 link claude/hooks ~/.claude/hooks
 
 echo "==> Neovim config"

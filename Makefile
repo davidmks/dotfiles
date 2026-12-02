@@ -1,4 +1,4 @@
-SHELL_SCRIPTS := $(shell find . -name '*.sh' -not -path './.git/*' -not -path './claude/skills/synced/*') $(wildcard bin/*) githooks/pre-commit
+SHELL_SCRIPTS := $(shell find . -name '*.sh' -not -path './.git/*') $(wildcard bin/*) githooks/pre-commit
 PYTHON_DIR := claude/hooks
 
 .PHONY: lint format test secrets
