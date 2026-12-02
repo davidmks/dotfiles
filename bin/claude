@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Start the real Claude Code with telemetry on only in repos whose git remote matches a line
+# in ~/.config/claude-telemetry/remotes (one extended regex per line, kept out of git).
+# Everywhere else it removes the variable, so a value leaked from a parent shell or tmux
+# can't turn telemetry on. Without the file, telemetry is off everywhere.
+set -euo pipefail
+
+self="$(realpath "${BASH_SOURCE[0]}")"
+remotes_file="${XDG_CONFIG_HOME:-$HOME/.config}/claude-telemetry/remotes"
+
+real_claude=""
+IFS=: read -ra path_dirs <<<"$PATH"
+for directory in "${path_dirs[@]}"; do
+	candidate="$directory/claude"
+	if [[ -x "$candidate" && "$(realpath "$candidate")" != "$self" ]]; then
+		real_claude="$candidate"
+		break
+	fi
+done
+if [[ -z "$real_claude" ]]; then
+	echo "claude wrapper: no claude binary found on PATH" >&2
+	exit 127
+fi
+
+remote_matches() {
+	[[ -f "$remotes_file" ]] || return 1
+	local patterns
+	patterns="$(grep -vE '^[[:space:]]*(#|$)' "$remotes_file" || true)"
+	[[ -n "$patterns" ]] || return 1
+	git remote -v 2>/dev/null | grep -qE -f <(printf '%s\n' "$patterns")
+}
+
+if remote_matches; then
+	export CLAUDE_CODE_ENABLE_TELEMETRY=1
+else
+	unset CLAUDE_CODE_ENABLE_TELEMETRY
+fi
+
+exec "$real_claude" "$@"

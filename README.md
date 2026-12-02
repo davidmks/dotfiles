@@ -9,6 +9,7 @@ Personal dotfiles for macOS.
 - **tmux** — `.tmux.conf`
 - **ghostty** — `ghostty/config`, plus theme files in `ghostty/themes/`
 - **theme** — `bin/theme <name>` switches Ghostty, the tmux status bar, and every open Neovim to one theme. `theme --list` shows the themes. The choice lives in `~/.local/state/theme/`. To add a theme, add a line to the table in the script.
+- **claude wrapper** — `bin/claude` turns Claude Code telemetry on only in repos whose git remote matches a line in `~/.config/claude-telemetry/remotes`. That file stays local. Without it, telemetry is off.
 - **gh** — `gh/config.yml` (not `hosts.yml`, that's auth state, regenerate with `gh auth login`)
 - **sarj** — `sarj/config.toml`
 - **tmux-sessionizer** — `tmux-sessionizer/tmux-sessionizer.conf`
