@@ -107,7 +107,6 @@ export VISUAL="$EDITOR"
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
 export PATH="$HOME/.local/bin:$PATH"
-export PATH="$HOME/dotfiles/bin:$PATH"
 
 # pyenv
 export PYENV_ROOT="$HOME/.pyenv"
@@ -140,3 +139,6 @@ if [[ "$TERM" == *ghostty* ]] && ! infocmp xterm-ghostty &>/dev/null; then
     cp -r "$app_terminfo"/* ~/.terminfo/ 2>/dev/null
   fi
 fi
+
+# Keep last: bin/claude must come before the real claude in ~/.local/bin.
+export PATH="$HOME/dotfiles/bin:$PATH"

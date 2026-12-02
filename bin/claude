@@ -36,4 +36,5 @@ else
 	unset CLAUDE_CODE_ENABLE_TELEMETRY
 fi
 
+export CLAUDE_TELEMETRY_WRAPPER=1
 exec "$real_claude" "$@"
