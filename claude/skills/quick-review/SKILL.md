@@ -1,46 +1,51 @@
 ---
 name: quick-review
 description: >-
-  Plain common-sense review of the PR on the current branch — read the diff, use
-  judgement, don't call other skills. Use when the user says "review this PR" and
-  wants a quick pass, not a full review harness.
+  Plain common-sense review of the PR on the current branch. Read the diff, use
+  your judgment, and do not call other skills. Use it when the user says
+  "review this PR" and wants a quick pass, not a full review harness.
 allowed-tools: "Bash Read Grep Glob"
 ---
 
 # Quick Review
 
-Review the PR on the current branch. Don't call any other skills. Just read the
+Review the PR on the current branch. Do not call any other skills. Read the
 diff and think.
 
 ## Steps
 
-1. Get the diff. First find the branch this PR targets — don't assume `main`.
-   Check the remote default with `git symbolic-ref refs/remotes/origin/HEAD`, and
-   if the branch was cut from something else, use that. Then get the base with
-   `git merge-base HEAD origin/<target>` and run `git diff <base>...HEAD`.
+1. Get the diff.
+   1. Find the branch that this PR targets. Do not assume `main`. Check the
+      remote default with `git symbolic-ref refs/remotes/origin/HEAD`. If the
+      branch started from a different branch, use that one.
+   2. Get the base with `git merge-base HEAD origin/<target>`.
+   3. Run `git diff <base>...HEAD`.
 
-2. Read `CLAUDE.md` and anything under `.claude/` that looks like project rules.
+2. Read `CLAUDE.md` and any files under `.claude/` that look like project rules.
 
-3. Don't stop at the diff. It shows what changed, not whether it's right. Open the
-   full files, read the functions the changes live in, follow the callers of
-   anything changed, and check whether new code reinvents a pattern that already
-   exists elsewhere. The branch is checked out — use the whole tree.
+3. Read more than the diff. The diff shows what changed, not whether the change
+   is right. The branch is checked out, so use the whole tree:
+   - Open the full files, and read the functions that contain the changes.
+   - Follow the callers of every changed function.
+   - Check whether new code repeats a pattern that already exists elsewhere.
 
 ## What to check
 
-- **Project rules.** Does the PR follow what's in CLAUDE.md and the rules files?
-  Call out anything that doesn't.
+- **Project rules.** Does the PR follow `CLAUDE.md` and the rules files? Name
+  each place where it does not.
 - **Patterns.** Does it match how the rest of the codebase does things? If it
-  invents a new way to do something that already has a pattern, say so.
-- **Simpler?** If something could be shorter, clearer, or reuse existing code,
-  suggest it.
+  adds a new way to do something that already has a pattern, say so.
+- **Simpler?** If code could be shorter or clearer, or could reuse existing
+  code, suggest it.
 - **Would you do it differently?** If yes, say what and why.
-- **Wrong or dangerous.** Flag bugs, footguns, security issues, or anything that
-  could break.
+- **Wrong or dangerous.** Flag bugs, code that makes mistakes easy, security
+  issues and anything that could break.
 
 ## Output
 
-Read-only. Don't edit, commit, or push — just report what you found.
+This skill is read-only. Do not edit, commit or push. Only report what you
+found.
 
-Group findings by the sections above. Skip a section if there's nothing to say.
-Lead with the dangerous/incorrect stuff. Be specific: point at the file and line.
+Group the findings by the sections above. Leave out a section if you have
+nothing for it. Put wrong or dangerous findings first. Be specific: name the
+file and the line.

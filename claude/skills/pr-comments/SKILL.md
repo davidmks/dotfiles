@@ -1,9 +1,10 @@
 ---
 name: pr-comments
 description: >-
-  Read the review comments bots and colleagues left on a PR, judge each claim
-  against the code, and report what is worth acting on before changing anything.
-  Reacting to what others said — use quick-review for a fresh opinion on the diff.
+  Read the review comments that bots and colleagues left on a PR, judge each
+  claim against the code, and report what is worth acting on before changing
+  anything. Use it to react to what others said. For a fresh opinion on the
+  diff, use quick-review.
 disable-model-invocation: true
 argument-hint: "[pr-number]"
 allowed-tools: "Bash Read Grep Glob Edit Write"
@@ -11,15 +12,15 @@ allowed-tools: "Bash Read Grep Glob Edit Write"
 
 # PR Comments
 
-Someone else reviewed this PR. Find out what they said, work out which parts are
-actually right, and report before touching anything.
+Someone else reviewed this PR. Find out what they said, decide which parts are
+right, and report before you change anything.
 
 ## 1. Fetch
 
-Default to the current branch's PR (`gh pr view --json number`), or use the
-number the user gave you. Comments live in three places and `gh pr view
---comments` only reaches one, so pull all three in a single call. `{owner}` and
-`{repo}` resolve from the current repo:
+Use the PR of the current branch (`gh pr view --json number`), or the number
+the user gave you. Comments are in three places, and `gh pr view --comments`
+shows only one of them. So fetch all three in one call. `gh` fills in `{owner}`
+and `{repo}` from the current repo:
 
 ```bash
 gh api graphql -F owner='{owner}' -F repo='{repo}' -F num=NUM -f query='
@@ -41,54 +42,58 @@ query($owner:String!,$repo:String!,$num:Int!){
 }'
 ```
 
-The `--jq` drops resolved threads before they reach context — on a PR with a long
-settled history that is most of the payload. Bot bodies are verbose, so expect
-this to cost real tokens on a busy PR.
+The `--jq` filter removes resolved threads before they reach your context. On a
+PR with a long, settled history, they are most of the output. Bot comments are
+long, so expect this call to use many tokens on a busy PR.
 
-Then drop the user's own comments unless one reads like a note-to-self, and
-collapse duplicates — two bots on the same line is one finding. `isOutdated`
-means the code moved underneath the comment: check whether it still applies
-rather than dropping it. If nothing survives, say so and stop.
+Then clean up the list:
+
+- Remove the user's own comments, unless one reads like a note to self.
+- Merge duplicates. Two bots on the same line are one finding.
+- `isOutdated` means the code changed under the comment. Check whether the
+  comment still applies. Do not remove it only because it is outdated.
+
+If no comments are left, say so and stop.
 
 ## 2. Judge each one against the code
 
-Open the file each comment points at and read enough around it to decide for
-yourself. Follow the callers if the claim is about behaviour. Check `CLAUDE.md`
-and anything under `.claude/` if it's about project convention.
+Open the file that each comment points at. Read enough of the code around it to
+decide for yourself. If the claim is about behavior, follow the callers. If it
+is about project conventions, read `CLAUDE.md` and the files under `.claude/`.
 
-Review bots pattern-match. They flag things that look wrong in isolation and are
-fine in context: a check that seems missing but happens upstream, a bug in a
-branch the data can't reach, a convention complaint that doesn't match how this
-repo actually does it. Confident wording is not evidence. If you relay the list
-without checking it, you've saved no work and added the risk that a wrong
-suggestion gets applied.
+Review bots match patterns. They flag code that looks wrong alone but is
+correct in context. Examples: a check that seems missing but happens earlier, a
+bug in a branch that the data cannot reach, or a convention complaint that does
+not match how this repo does it. Confident wording is not evidence. If you pass
+the list on without checking it, you save the user no work. You also add the
+risk that someone applies a wrong suggestion.
 
-Land on one of three verdicts:
+Give each comment one of three verdicts:
 
-- **Valid** — the claim holds and there's a clear fix.
-- **Invalid** — it doesn't hold. Name the specific code that makes it wrong;
-  "the bot missed something" is not a reason.
-- **Needs the user's call** — it holds, but the fix is scope, taste, a tradeoff,
-  or separate-PR material.
+- **Valid**: the claim is true and the fix is clear.
+- **Invalid**: the claim is false. Name the specific code that proves it false.
+  "The bot missed something" is not a reason.
+- **Needs the user's call**: the claim is true, but the fix is a question of
+  scope, taste or tradeoff, or it belongs in a separate PR.
 
-Unsure means the third one, not a guess. Being wrong in the valid column is worse
-than admitting doubt.
+If you are unsure, choose the third verdict. Do not guess. A wrong "valid" does
+more harm than an honest "unsure".
 
 ## 3. Report, then stop
 
-Group by verdict, valid first. Per finding: source, file and line, the claim in
-one line, the fix in one line.
+Group the findings by verdict, with valid first. For each finding, give the
+source, the file and line, the claim in one line and the fix in one line.
 
-Then stop. No edits, no commit, no push. The user runs this to decide what to do,
-so a report that arrives after the edits is worthless to them. This holds when
-every finding looks obviously correct, and in an auto-approving session — the
-stop is the point of the skill.
+Then stop. Do not edit, commit or push. The user runs this skill to decide what
+to do, so a report that comes after the edits is useless to them. This rule
+applies even when every finding looks obviously correct, and even in a session
+that approves tool calls automatically. The stop is the purpose of the skill.
 
-Never reply to a comment, resolve a thread, approve, request changes, or merge.
-Those go out under the user's name.
+Never reply to a comment, resolve a thread, approve, request changes or merge.
+Those actions go out under the user's name.
 
-## 4. Apply what they pick
+## 4. Apply what the user picks
 
-Change only what they named, including leaving alone a finding you argued was
-valid. If a fix surfaces a related problem, mention it rather than quietly
-widening the change.
+Change only what the user named. If they leave out a finding that you called
+valid, leave it alone too. If a fix shows a related problem, tell the user.
+Do not widen the change without asking.
