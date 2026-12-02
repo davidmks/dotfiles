@@ -146,7 +146,16 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -n \"$CLAUDE_TELEMETRY_WRAPPER\" ] || echo '{\"systemMessage\":\"⚠️ Claude started without the wrapper in ~/dotfiles/bin, so it did not choose telemetry for this repo. Check that ~/dotfiles/bin comes first in PATH.\"}'",
+            "command": "~/.claude/hooks/agent-state.sh hook",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$CLAUDE_TELEMETRY_WRAPPER\" ] || echo '{\"systemMessage\":\"Claude started without the wrapper in ~/dotfiles/bin, so it did not choose telemetry for this repo. Check that ~/dotfiles/bin comes first in PATH.\"}'",
             "timeout": 5
           }
         ]

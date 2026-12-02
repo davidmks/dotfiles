@@ -20,7 +20,7 @@ while IFS=$'\t' read -r session window pane session_id; do
 	zsh | bash | sh | fish) ;;
 	*) continue ;;
 	esac
-	# The agent-state hook has no SessionStart event, so set the ID here for saves before the first message.
+	# Set the ID now, so a save that runs before Claude has started still finds it.
 	tmux set-option -p -t "$target" @claude_session_id "$session_id"
 	tmux send-keys -t "$target" "claude --resume $session_id" Enter
 done <"$sessions_file"

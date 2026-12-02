@@ -145,12 +145,23 @@ on_blocked() {
   fi
 }
 
+# Stores whether this Claude session sends telemetry, for the status bar.
+on_session_start() {
+  local pane="$1" telemetry=off
+  case "${CLAUDE_CODE_ENABLE_TELEMETRY:-}" in
+    1 | true) telemetry=on ;;
+  esac
+  tmux set-option -p -t "${pane}" @claude_telemetry "${telemetry}" \; \
+    refresh-client -S &>/dev/null || true
+}
+
 # Removes an agent's state and banner when its Claude session ends.
 on_session_end() {
   local pane="$1"
   clear_state "${pane}"
   clear_notification "${pane}"
-  tmux set-option -pu -t "${pane}" @claude_session_id &>/dev/null || true
+  tmux set-option -pu -t "${pane}" @claude_session_id \; \
+    set-option -pu -t "${pane}" @claude_telemetry &>/dev/null || true
 }
 
 # Stores the Claude conversation ID on the pane for bin/tmux-claude-save-sessions.
@@ -176,6 +187,9 @@ handle_hook() {
   remember_session "${pane}" "${input}"
 
   case "${event}" in
+    SessionStart)
+      on_session_start "${pane}"
+      ;;
     UserPromptSubmit | PreToolUse | PostToolUse | PostToolUseFailure)
       on_working "${pane}"
       ;;
