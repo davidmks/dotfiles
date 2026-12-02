@@ -17,7 +17,10 @@ Personal dotfiles for macOS.
   - Auto-mode rules (`autoMode` in `settings.json`) hold work details, so they stay local: a git filter set up by `install.sh` strips them on every commit (see `.gitattributes`). Avoid `git checkout`/`git restore` on `settings.json`, which would replace the local copy without them.
   - `claude/hooks/agent-state.sh` tracks each Claude agent in its tmux pane and sends a macOS notification when one finishes or waits for you. `prefix + a` lists agents, `prefix + A` jumps to the one that waited longest. Notifications need a one-time permission: `open -a ~/Applications/terminal-notifier.app --args -message test`, then allow it in System Settings > Notifications.
 - **raycast** — `raycast/jump-to-agent.sh`, a Raycast script command that jumps to the Claude agent that waited longest from any app. Raycast keeps its setup in its own settings, so set it up once by hand: Settings > Extensions > Script Commands > Add Directories, pick `~/dotfiles/raycast`, then give "Jump to Agent" a hotkey.
-- **Makefile** — `make lint`, `make format` and `make test` for the shell and Python scripts (shellcheck, shfmt, ruff). Style settings live in `.editorconfig` and `ruff.toml`.
+- **Makefile** — `make lint`, `make format` and `make test` for the shell and Python scripts (shellcheck, shfmt, ruff). `make secrets` scans the full git history for secrets. Style settings live in `.editorconfig` and `ruff.toml`.
+- **secrets**: this repo is public, so secrets never go in it.
+  - `githooks/pre-commit` runs gitleaks on staged changes and blocks a commit that contains a secret. `install.sh` turns it on with `git config core.hooksPath githooks`. It is a plain hook, not the pre-commit framework: that framework stashes unstaged changes through the `autoMode` filter and loses the block when it restores them.
+  - If a secret does get pushed, rotate it first. Rewriting history does not undo a leak once a commit is public.
 - **Brewfile** — Homebrew packages, casks, and Go tools
 
 Neovim config is separate: [nvim-config](https://github.com/davidmks/nvim-config), cloned into `~/.config/nvim` by `install.sh`.

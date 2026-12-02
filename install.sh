@@ -9,6 +9,10 @@ git -C "$DOTFILES" config filter.strip-automode.clean "jq 'del(.autoMode)'"
 git -C "$DOTFILES" config filter.strip-automode.smudge cat
 git -C "$DOTFILES" config filter.strip-automode.required true
 
+echo "==> Configuring git hooks"
+# githooks/pre-commit blocks commits that contain secrets.
+git -C "$DOTFILES" config core.hooksPath githooks
+
 link() {
   local src="$DOTFILES/$1"
   local dst="$2"

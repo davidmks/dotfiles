@@ -7,6 +7,13 @@ indent_size = 2
 switch_case_indent = true
 binary_next_line = true
 
+# Git hooks have no extension but are shell scripts.
+[githooks/*]
+indent_style = space
+indent_size = 2
+switch_case_indent = true
+binary_next_line = true
+
 [*.py]
 indent_style = space
 indent_size = 4

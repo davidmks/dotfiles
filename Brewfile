@@ -39,6 +39,8 @@ brew "fnm"
 brew "fzf"
 # GitHub command-line tool
 brew "gh"
+# Audit git repos for secrets
+brew "gitleaks"
 # Distributed revision control system
 brew "git"
 # Automatic git commit --fixup

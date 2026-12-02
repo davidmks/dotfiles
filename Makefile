@@ -1,7 +1,7 @@
-SHELL_SCRIPTS := $(shell find . -name '*.sh' -not -path './.git/*' -not -path './claude/skills/synced/*') $(wildcard bin/*)
+SHELL_SCRIPTS := $(shell find . -name '*.sh' -not -path './.git/*' -not -path './claude/skills/synced/*') $(wildcard bin/*) githooks/pre-commit
 PYTHON_DIR := claude/hooks
 
-.PHONY: lint format test
+.PHONY: lint format test secrets
 
 lint:
 	shellcheck $(SHELL_SCRIPTS)
@@ -16,3 +16,7 @@ format:
 
 test:
 	/usr/bin/python3 -B -m unittest discover -s $(PYTHON_DIR) -p '*_test.py'
+
+# Scans every commit in history, not only staged changes like the pre-commit hook.
+secrets:
+	gitleaks git --redact --no-banner .

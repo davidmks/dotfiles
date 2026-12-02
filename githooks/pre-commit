@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Blocks commits that contain secrets. This repo is public, so a secret that reaches a commit is a leak
+# even before it is pushed: it stays in local history and goes out with the next push.
+#
+# A plain hook, not the pre-commit framework: that framework stashes unstaged changes as a diff, and
+# the diff goes through the strip-automode filter, so restoring it drops the autoMode block from
+# claude/settings.json. gitleaks --staged only reads the index and never touches the working tree.
+set -euo pipefail
+
+if ! command -v gitleaks &>/dev/null; then
+  echo "pre-commit: gitleaks is not installed, so this commit cannot be scanned for secrets." >&2
+  echo "Install it with 'brew install gitleaks', or skip the scan once with 'git commit --no-verify'." >&2
+  exit 1
+fi
+
+exec gitleaks git --pre-commit --staged --redact --no-banner --verbose
