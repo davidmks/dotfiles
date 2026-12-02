@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Start the real Claude Code with telemetry on only in repos whose git remote matches a line
-# in ~/.config/claude-telemetry/remotes (one extended regex per line, kept out of git).
-# Everywhere else it removes the variable, so a value leaked from a parent shell or tmux
-# can't turn telemetry on. Without the file, telemetry is off everywhere.
+# Starts the real Claude Code. Telemetry is on only in repos whose git remote matches a
+# line in ~/.config/claude-telemetry/remotes. Each line is an extended regex, and the
+# file stays out of git. In every other repo the script removes the variable, so a value
+# that a parent shell or tmux passes down can't turn telemetry on. Without the file,
+# telemetry is off everywhere.
 set -euo pipefail
 
 self="$(realpath "${BASH_SOURCE[0]}")"

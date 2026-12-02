@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # tmux-resurrect runs this after a restore. It reopens each saved Claude conversation in
 # its own pane. The list comes from tmux-claude-save-sessions, not from resurrect's process
-# list: resurrect saves the pane's child processes, which misses Claude when Claude is the
-# pane's own process, and then it saves Claude's MCP servers instead.
+# list. resurrect saves the pane's child processes. When Claude is the pane's own process,
+# resurrect misses Claude and saves Claude's MCP servers instead.
 set -euo pipefail
 
 resurrect_dir="$(tmux show-options -gqv @resurrect-dir)"

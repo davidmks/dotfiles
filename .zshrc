@@ -140,8 +140,8 @@ if [[ "$TERM" == *ghostty* ]] && ! infocmp xterm-ghostty &>/dev/null; then
   fi
 fi
 
-# Secrets and machine-specific settings. ~/.zshrc is a link into this public repo,
-# so anything written there gets committed; put tokens in ~/.zshrc.local instead.
+# Secrets and settings for this machine only. ~/.zshrc is a link into this public
+# repo, so git sees anything written to it. Put tokens in ~/.zshrc.local instead.
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
 
 # Keep last: bin/claude must come before the real claude in ~/.local/bin.

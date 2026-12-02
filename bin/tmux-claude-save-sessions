@@ -15,7 +15,7 @@ session_id_from_claude_file() {
 	local pane_pid="$1" pid
 	for pid in "$pane_pid" $(pgrep -P "$pane_pid"); do
 		if [[ -f "$HOME/.claude/sessions/$pid.json" ]]; then
-			# Claude may be rewriting the file; skip this pane rather than the whole save.
+			# Claude may be rewriting the file. Skip only this pane, not the whole save.
 			jq -r '.sessionId // empty' "$HOME/.claude/sessions/$pid.json" 2>/dev/null || true
 			return 0
 		fi

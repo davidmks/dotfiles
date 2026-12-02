@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Runs one tmux-resurrect save at a time. Continuum can start two saves in the same second;
-# they share a file name, and the second one deletes the file that `last` points to.
+# Runs one tmux-resurrect save at a time. Continuum can start two saves in the same second.
+# They share a file name, and the second save deletes the file that `last` points to.
 set -euo pipefail
 
 lock_dir="${TMPDIR:-/tmp}/tmux-resurrect-save-$(tmux display-message -p '#{pid}')"

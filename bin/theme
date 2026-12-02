@@ -17,10 +17,9 @@ THEMES_DIR="$DOTFILES/ghostty/themes"
 
 # name | Ghostty theme (built-in name or a file in ghostty/themes) | Neovim colorscheme | background | tmux status bar bg | tmux status bar fg
 # Rose Pine and Tokyo Night use the theme authors' own Ghostty files, so the
-# terminal and Neovim come from the same palette source. The tmux colors come
-# from each theme's own palette: a bar color that stands out from the terminal
-# background about as much as a gray bar would, and a text color that stays
-# readable on it.
+# terminal and Neovim use the same palette. The tmux colors also come from each
+# theme's palette. The bar color stands out from the terminal background about
+# as much as a gray bar would, and the text color stays readable on the bar.
 THEMES="
 rose-pine|$THEMES_DIR/rose-pine|rose-pine-main|dark|#403d52|#9ccfd8
 rose-pine-moon|$THEMES_DIR/rose-pine-moon|rose-pine-moon|dark|#44415a|#9ccfd8

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Takes a fresh Mac from nothing to ready-for-install.sh.
-# Run this once on a new machine, then use install.sh for everything else
-# (and again any time you want to re-apply/update).
+# Prepares a new Mac for install.sh: installs the Xcode Command Line Tools and
+# Homebrew, then runs install.sh. Run it once on a new machine. After that, run
+# install.sh directly, for example to apply updates.
 set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "$0")" && pwd)"
