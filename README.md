@@ -20,6 +20,7 @@ Personal dotfiles for macOS.
 - **Makefile** — `make lint`, `make format` and `make test` for the shell and Python scripts (shellcheck, shfmt, ruff). `make secrets` scans the full git history for secrets. Style settings live in `.editorconfig` and `ruff.toml`.
 - **secrets**: this repo is public, so secrets never go in it.
   - `githooks/pre-commit` runs gitleaks on staged changes and blocks a commit that contains a secret. `install.sh` turns it on with `git config core.hooksPath githooks`. It is a plain hook, not the pre-commit framework: that framework stashes unstaged changes through the `autoMode` filter and loses the block when it restores them.
+  - Put tokens and other machine-specific settings in `~/.zshrc.local`, which `.zshrc` loads if it exists. `~/.zshrc` is a link into this repo, so a line an installer appends there would be committed.
   - If a secret does get pushed, rotate it first. Rewriting history does not undo a leak once a commit is public.
 - **Brewfile** — Homebrew packages, casks, and Go tools
 
