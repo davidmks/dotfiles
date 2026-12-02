@@ -2,9 +2,11 @@
 
 Personal dotfiles for macOS.
 
+This is my own setup. Read it and copy the parts you want. Do not run `install.sh` unless you want my whole environment. It replaces your shell, git, tmux, Ghostty and Claude Code config with mine. It also installs every app in the Brewfile. It first renames your existing files to `*.bak`.
+
 ## What's included
 
-- **git**: `.gitconfig`, `.gitignore_global`
+- **git**: `.gitconfig`, `.gitignore_global`. Your name and email go in `~/.gitconfig.local`, which `.gitconfig` includes. `install.sh` tells you how to create it.
 - **zsh**: `.zshrc`, `.zprofile` (oh-my-zsh)
 - **tmux**: `.tmux.conf`
 - **ghostty**: `ghostty/config`, plus theme files in `ghostty/themes/`
@@ -58,3 +60,7 @@ cd ~/dotfiles
 4. Installs the tmux plugins and runs `brew bundle`.
 
 You can run it again at any time.
+
+## License
+
+[MIT](LICENSE)
